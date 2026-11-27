@@ -292,18 +292,31 @@ enum TipoReaccion {
   @@map("tipo_reaccion")
 }
 
+// Nivel 1: el "tema" o contenedor que se ve en el menú principal.
+// Agrupa varias cards (nivel 2).
+model FlashcardTema {
+  id        BigInt @id @default(autoincrement())
+  titulo    String
+  categoria String
+  iconType  String @default("search") @map("icon_type")
+
+  cards Flashcard[]
+
+  @@map("flashcard_temas")
+}
+
 model Flashcard {
   id        BigInt  @id @default(autoincrement())
-  categoria String
+  temaId    BigInt  @map("tema_id")
   titulo    String
   contenido String
   fuente    String?
-  iconType  String  @default("search") @map("icon_type")
 
-  // Contadores agregados para el tablero de analítica.
+  // Contadores agregados para el tablero de analítica (por card).
   likeCount    Int @default(0) @map("like_count")
   dislikeCount Int @default(0) @map("dislike_count")
 
+  tema       FlashcardTema       @relation(fields: [temaId], references: [id], onDelete: Cascade)
   vistas     FlashcardVista[]
   reacciones FlashcardReaccion[]
 

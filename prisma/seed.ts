@@ -85,62 +85,153 @@ async function main() {
     }
   }
 
-  // --- Flashcards ---
-  const flashcards = [
+  // --- Flashcards (dos niveles: tema -> cards) ---
+  const temas = [
     {
-      categoria: 'INFORMATIVAS',
       titulo: 'Qué es la ansiedad',
-      contenido:
-        'La ansiedad es un sentimiento de miedo, temor e inquietud. Puede hacer que sudes, te sientas inquieto y tenso, y tener palpitaciones.',
-      fuente: 'MedlinePlus',
+      categoria: 'INFORMATIVAS',
       iconType: 'search',
+      cards: [
+        {
+          titulo: 'Definición',
+          contenido:
+            'La ansiedad es un sentimiento de miedo, temor e inquietud. Puede hacer que sudes, te sientas inquieto y tenso, y tener palpitaciones.',
+          fuente: 'MedlinePlus',
+        },
+        {
+          titulo: 'Síntomas físicos',
+          contenido:
+            'Palpitaciones, sudoración, temblores, dificultad para respirar, tensión muscular y fatiga son señales físicas comunes de la ansiedad.',
+          fuente: 'Mayo Clinic',
+        },
+        {
+          titulo: 'Síntomas mentales',
+          contenido:
+            'Preocupación excesiva, pensamientos acelerados, dificultad para concentrarse y sensación de peligro inminente acompañan a la ansiedad.',
+          fuente: 'Healthline',
+        },
+        {
+          titulo: 'Cuándo buscar ayuda',
+          contenido:
+            'Si la ansiedad interfiere con tu vida diaria, dura semanas o aparecen ataques de pánico, conviene consultar a un profesional de salud.',
+          fuente: 'OMS',
+        },
+      ],
     },
     {
-      categoria: 'INFORMATIVAS',
       titulo: 'Técnicas de grounding',
-      contenido:
-        'El grounding o anclaje es una técnica que te ayuda a volver al presente cuando experimentas ansiedad, pánico o pensamientos abrumadores.',
-      fuente: 'Healthline',
+      categoria: 'INFORMATIVAS',
       iconType: 'heart',
+      cards: [
+        {
+          titulo: 'Qué es el grounding',
+          contenido:
+            'El grounding o anclaje es una técnica que te ayuda a volver al presente cuando experimentas ansiedad, pánico o pensamientos abrumadores.',
+          fuente: 'Healthline',
+        },
+        {
+          titulo: 'Técnica 5-4-3-2-1',
+          contenido:
+            'Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas para reconectar con el entorno.',
+          fuente: 'Healthline',
+        },
+        {
+          titulo: 'Respiración de anclaje',
+          contenido:
+            'Inhala 4 segundos, sostén 4 y exhala 6. Repite centrando la atención en el aire que entra y sale.',
+          fuente: 'Mayo Clinic',
+        },
+        {
+          titulo: 'Anclaje con objetos',
+          contenido:
+            'Sostén un objeto (una piedra, una llave) y describe su textura, peso y temperatura para volver al momento presente.',
+          fuente: 'MedlinePlus',
+        },
+      ],
     },
     {
-      categoria: 'INFORMATIVAS',
       titulo: 'Beneficios de la respiración',
-      contenido:
-        'Respirar lenta y profundamente activa el sistema nervioso parasimpático, reduciendo el ritmo cardíaco y los niveles de cortisol.',
-      fuente: 'Mayo Clinic',
-      iconType: 'search',
-    },
-    {
       categoria: 'INFORMATIVAS',
-      titulo: 'Higiene del sueño',
-      contenido:
-        'Mantener un horario constante, evitar pantallas antes de dormir y mantener la habitación oscura mejora significativamente la calidad del descanso.',
-      fuente: 'OMS',
-      iconType: 'heart',
-    },
-    {
-      categoria: 'Ansiedad',
-      titulo: 'Técnica 5-4-3-2-1',
-      contenido:
-        'Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas.',
-      fuente: 'Healthline',
       iconType: 'search',
+      cards: [
+        {
+          titulo: 'Efecto en el cuerpo',
+          contenido:
+            'Respirar lenta y profundamente activa el sistema nervioso parasimpático, reduciendo el ritmo cardíaco y los niveles de cortisol.',
+          fuente: 'Mayo Clinic',
+        },
+        {
+          titulo: 'Respiración diafragmática',
+          contenido:
+            'Respirar con el diafragma (no el pecho) mejora la oxigenación y promueve una sensación de calma profunda.',
+          fuente: 'Healthline',
+        },
+        {
+          titulo: 'Respiración de caja',
+          contenido:
+            'Inhala 4, sostén 4, exhala 4 y sostén 4. Este patrón equilibrado ayuda a reducir el estrés en minutos.',
+          fuente: 'MedlinePlus',
+        },
+        {
+          titulo: 'Cuándo practicarla',
+          contenido:
+            'Úsala antes de dormir, en momentos de estrés o como pausa durante el día para recuperar el foco.',
+          fuente: 'OMS',
+        },
+      ],
     },
     {
-      categoria: 'Estrés',
-      titulo: 'Pausa consciente',
-      contenido: 'Detente 60 segundos y enfócate solo en tu respiración.',
-      fuente: 'Mayo Clinic',
+      titulo: 'Higiene del sueño',
+      categoria: 'INFORMATIVAS',
       iconType: 'heart',
+      cards: [
+        {
+          titulo: 'Rutina constante',
+          contenido:
+            'Acostarte y levantarte a la misma hora todos los días regula tu reloj biológico y mejora la calidad del descanso.',
+          fuente: 'OMS',
+        },
+        {
+          titulo: 'Evita pantallas',
+          contenido:
+            'La luz azul de los dispositivos suprime la melatonina. Evita pantallas al menos una hora antes de dormir.',
+          fuente: 'Healthline',
+        },
+        {
+          titulo: 'Ambiente adecuado',
+          contenido:
+            'Una habitación oscura, fresca y silenciosa facilita conciliar y mantener el sueño durante la noche.',
+          fuente: 'Mayo Clinic',
+        },
+        {
+          titulo: 'Cuida la cafeína',
+          contenido:
+            'Evita café, té o bebidas energéticas en la tarde-noche: la cafeína puede afectar el sueño hasta 6 horas después.',
+          fuente: 'MedlinePlus',
+        },
+      ],
     },
   ];
-  for (const f of flashcards) {
-    const existe = await prisma.flashcard.findFirst({
-      where: { titulo: f.titulo },
+
+  for (const t of temas) {
+    const existe = await prisma.flashcardTema.findFirst({
+      where: { titulo: t.titulo },
     });
     if (!existe) {
-      await prisma.flashcard.create({ data: f });
+      await prisma.flashcardTema.create({
+        data: {
+          titulo: t.titulo,
+          categoria: t.categoria,
+          iconType: t.iconType,
+          cards: {
+            create: t.cards.map((c) => ({
+              titulo: c.titulo,
+              contenido: c.contenido,
+              fuente: c.fuente,
+            })),
+          },
+        },
+      });
     }
   }
 

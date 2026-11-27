@@ -20,12 +20,23 @@ import { Public } from '../../common/decorators/public.decorator';
 export class FlashcardsController {
   constructor(private readonly flashcardsService: FlashcardsService) {}
 
+  // --- Nivel 1: temas (menú) ---
+
   @Public()
-  @Get()
-  @ApiOperation({ summary: 'Catálogo de flashcards.' })
+  @Get('temas')
+  @ApiOperation({
+    summary: 'Menú de temas de flashcards (con suma de likes/dislikes).',
+  })
   @ApiQuery({ name: 'categoria', required: false })
-  listar(@Query('categoria') categoria?: string) {
-    return this.flashcardsService.listar(categoria);
+  listarTemas(@Query('categoria') categoria?: string) {
+    return this.flashcardsService.listarTemas(categoria);
+  }
+
+  @Public()
+  @Get('temas/:id')
+  @ApiOperation({ summary: 'Detalle de un tema con todas sus cards.' })
+  obtenerTema(@Param('id', ParseIntPipe) id: number) {
+    return this.flashcardsService.obtenerTema(BigInt(id));
   }
 
   @Public()
@@ -35,6 +46,15 @@ export class FlashcardsController {
     return this.flashcardsService.listarCategorias();
   }
 
+  @Public()
+  @Get('analitica')
+  @ApiOperation({
+    summary: 'Resumen por tema (totales) y por card (desglose) para el tablero.',
+  })
+  analitica() {
+    return this.flashcardsService.analitica();
+  }
+
   @ApiBearerAuth()
   @Get('reacciones')
   @ApiOperation({
@@ -42,6 +62,15 @@ export class FlashcardsController {
   })
   listarReacciones(@CurrentUser('usuarioId') usuarioId: bigint) {
     return this.flashcardsService.listarReacciones(usuarioId);
+  }
+
+  // --- Nivel 2: cards ---
+
+  @Public()
+  @Get()
+  @ApiOperation({ summary: 'Catálogo plano de todas las cards.' })
+  listar() {
+    return this.flashcardsService.listar();
   }
 
   @ApiBearerAuth()
@@ -57,7 +86,7 @@ export class FlashcardsController {
   @ApiBearerAuth()
   @Put(':id/reaccion')
   @ApiOperation({
-    summary: 'Poner o cambiar la reacción (like/dislike) a una flashcard.',
+    summary: 'Poner o cambiar la reacción (like/dislike) a una card.',
   })
   reaccionar(
     @CurrentUser('usuarioId') usuarioId: bigint,
@@ -69,7 +98,7 @@ export class FlashcardsController {
 
   @ApiBearerAuth()
   @Delete(':id/reaccion')
-  @ApiOperation({ summary: 'Quitar la reacción del usuario a una flashcard.' })
+  @ApiOperation({ summary: 'Quitar la reacción del usuario a una card.' })
   quitarReaccion(
     @CurrentUser('usuarioId') usuarioId: bigint,
     @Param('id', ParseIntPipe) id: number,
