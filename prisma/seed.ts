@@ -88,15 +88,51 @@ async function main() {
   // --- Flashcards ---
   const flashcards = [
     {
+      categoria: 'INFORMATIVAS',
+      titulo: 'Qué es la ansiedad',
+      contenido:
+        'La ansiedad es un sentimiento de miedo, temor e inquietud. Puede hacer que sudes, te sientas inquieto y tenso, y tener palpitaciones.',
+      fuente: 'MedlinePlus',
+      iconType: 'search',
+    },
+    {
+      categoria: 'INFORMATIVAS',
+      titulo: 'Técnicas de grounding',
+      contenido:
+        'El grounding o anclaje es una técnica que te ayuda a volver al presente cuando experimentas ansiedad, pánico o pensamientos abrumadores.',
+      fuente: 'Healthline',
+      iconType: 'heart',
+    },
+    {
+      categoria: 'INFORMATIVAS',
+      titulo: 'Beneficios de la respiración',
+      contenido:
+        'Respirar lenta y profundamente activa el sistema nervioso parasimpático, reduciendo el ritmo cardíaco y los niveles de cortisol.',
+      fuente: 'Mayo Clinic',
+      iconType: 'search',
+    },
+    {
+      categoria: 'INFORMATIVAS',
+      titulo: 'Higiene del sueño',
+      contenido:
+        'Mantener un horario constante, evitar pantallas antes de dormir y mantener la habitación oscura mejora significativamente la calidad del descanso.',
+      fuente: 'OMS',
+      iconType: 'heart',
+    },
+    {
       categoria: 'Ansiedad',
       titulo: 'Técnica 5-4-3-2-1',
       contenido:
         'Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas.',
+      fuente: 'Healthline',
+      iconType: 'search',
     },
     {
       categoria: 'Estrés',
       titulo: 'Pausa consciente',
       contenido: 'Detente 60 segundos y enfócate solo en tu respiración.',
+      fuente: 'Mayo Clinic',
+      iconType: 'heart',
     },
   ];
   for (const f of flashcards) {

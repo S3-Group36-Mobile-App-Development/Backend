@@ -76,6 +76,7 @@ model Usuario {
   protocolos          Protocolo[]
   protocoloVistas     ProtocoloVista[]
   flashcardVistas     FlashcardVista[]
+  flashcardReacciones FlashcardReaccion[]
   juegosSesiones      JuegoSesion[]
   audioReproducciones AudioReproduccion[]
   eventosTelemetria   EventoTelemetriaApp[]
@@ -284,13 +285,27 @@ model ProtocoloVista {
 // 7. Flashcards
 // ---------------------------------------------------------------------------
 
+enum TipoReaccion {
+  LIKE
+  DISLIKE
+
+  @@map("tipo_reaccion")
+}
+
 model Flashcard {
-  id        BigInt @id @default(autoincrement())
+  id        BigInt  @id @default(autoincrement())
   categoria String
   titulo    String
   contenido String
+  fuente    String?
+  iconType  String  @default("search") @map("icon_type")
 
-  vistas FlashcardVista[]
+  // Contadores agregados para el tablero de analítica.
+  likeCount    Int @default(0) @map("like_count")
+  dislikeCount Int @default(0) @map("dislike_count")
+
+  vistas     FlashcardVista[]
+  reacciones FlashcardReaccion[]
 
   @@map("flashcards")
 }
@@ -305,6 +320,22 @@ model FlashcardVista {
   flashcard Flashcard @relation(fields: [flashcardId], references: [id])
 
   @@map("flashcard_vistas")
+}
+
+model FlashcardReaccion {
+  id            BigInt       @id @default(autoincrement())
+  usuarioId     BigInt       @map("usuario_id")
+  flashcardId   BigInt       @map("flashcard_id")
+  tipo          TipoReaccion
+  creadaEn      DateTime     @default(now()) @map("creada_en") @db.Timestamptz(6)
+  actualizadaEn DateTime     @updatedAt @map("actualizada_en") @db.Timestamptz(6)
+
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  flashcard Flashcard @relation(fields: [flashcardId], references: [id])
+
+  // Una sola reacción por usuario+flashcard: permite CAMBIARLA (update), no duplicarla.
+  @@unique([usuarioId, flashcardId])
+  @@map("flashcard_reacciones")
 }
 
 // ---------------------------------------------------------------------------
