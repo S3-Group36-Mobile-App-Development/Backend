@@ -88,246 +88,124 @@ async function main() {
   // --- Flashcards (dos niveles: tema -> cards) ---
   const temas = [
     {
-      titulo: 'Qué es la ansiedad',
-      categoria: 'INFORMATIVAS',
+      titulo: 'Primeros Auxilios Psicológicos (PAP)',
+      categoria: 'Apoyo en crisis',
+      iconType: 'heart',
+      cards: [
+        { titulo: 'Qué son los PAP', contenido: 'Los Primeros Auxilios Psicológicos son una respuesta humana de apoyo a alguien que sufre y puede necesitar ayuda. No son terapia ni consisten en analizar lo ocurrido.', fuente: 'OMS / OPS' },
+        { titulo: 'Principio: Observar', contenido: 'Antes de acercarte, observa la seguridad del entorno, quién necesita ayuda y qué necesidades básicas o urgentes tiene la persona.', fuente: 'OMS / OPS' },
+        { titulo: 'Principio: Escuchar', contenido: 'Acércate con respeto, preséntate, escucha sin presionar a que hable y ayuda a la persona a sentirse en calma. No la obligues a contar lo que vivió.', fuente: 'OMS / OPS' },
+        { titulo: 'Principio: Conectar', contenido: 'Ayuda a cubrir necesidades básicas, a acceder a servicios y a reconectar con seres queridos y redes de apoyo.', fuente: 'OMS / OPS' },
+        { titulo: 'Qué NO hacer', contenido: 'No presiones por detalles, no juzgues, no des falsas promesas ni consejos que no te piden, y no cuentes la historia de esa persona a otros.', fuente: 'IASC' },
+        { titulo: 'Cuida a quien ayuda', contenido: 'Apoyar en crisis desgasta. Reconoce tus límites, descansa y busca apoyo: cuidarte también protege a quien ayudas.', fuente: 'IASC' },
+      ],
+    },
+    {
+      titulo: 'Ataques de pánico',
+      categoria: 'Apoyo en crisis',
       iconType: 'search',
       cards: [
-        {
-          titulo: 'Definición',
-          contenido:
-            'La ansiedad es un sentimiento de miedo, temor e inquietud. Puede hacer que sudes, te sientas inquieto y tenso, y tener palpitaciones.',
-          fuente: 'MedlinePlus',
-        },
-        {
-          titulo: 'Síntomas físicos',
-          contenido:
-            'Palpitaciones, sudoración, temblores, dificultad para respirar, tensión muscular y fatiga son señales físicas comunes de la ansiedad.',
-          fuente: 'Mayo Clinic',
-        },
-        {
-          titulo: 'Síntomas mentales',
-          contenido:
-            'Preocupación excesiva, pensamientos acelerados, dificultad para concentrarse y sensación de peligro inminente acompañan a la ansiedad.',
-          fuente: 'Healthline',
-        },
-        {
-          titulo: 'Cuándo buscar ayuda',
-          contenido:
-            'Si la ansiedad interfiere con tu vida diaria, dura semanas o aparecen ataques de pánico, conviene consultar a un profesional de salud.',
-          fuente: 'OMS',
-        },
+        { titulo: 'Qué es un ataque de pánico', contenido: 'Es una oleada repentina de miedo intenso con síntomas físicos fuertes. Suele alcanzar su punto máximo en minutos y luego baja.', fuente: 'NHS' },
+        { titulo: 'Síntomas frecuentes', contenido: 'Palpitaciones, falta de aire, mareo, sudoración, temblor, hormigueo y sensación de irrealidad o de pérdida de control.', fuente: 'APA' },
+        { titulo: 'No es peligroso', contenido: 'Aunque se sienta aterrador, un ataque de pánico no te hará daño físico y pasa por sí solo. Recordarlo reduce el miedo al miedo.', fuente: 'NHS' },
+        { titulo: 'Cómo sobrellevarlo', contenido: 'No luches contra él. Respira lento alargando la exhalación, apoya los pies en el suelo y espera: la oleada descenderá.', fuente: 'NHS' },
+        { titulo: 'Cuándo buscar ayuda', contenido: 'Si los ataques se repiten, temes que vuelvan o evitas lugares por miedo, consulta a un profesional de salud mental.', fuente: 'APA' },
+      ],
+    },
+    {
+      titulo: 'Entender la ansiedad',
+      categoria: 'Entender lo que sientes',
+      iconType: 'search',
+      cards: [
+        { titulo: 'Qué es la ansiedad', contenido: 'La ansiedad es una respuesta natural ante una amenaza. Se vuelve un problema cuando es muy intensa, dura mucho o interfiere con tu vida.', fuente: 'MedlinePlus' },
+        { titulo: 'Síntomas físicos', contenido: 'Palpitaciones, sudoración, temblores, dificultad para respirar, tensión muscular y fatiga son señales físicas comunes.', fuente: 'Mayo Clinic' },
+        { titulo: 'Síntomas mentales', contenido: 'Preocupación excesiva, pensamientos acelerados, dificultad para concentrarse y sensación de peligro inminente.', fuente: 'Healthline' },
+        { titulo: 'Ansiedad útil vs excesiva', contenido: 'Algo de ansiedad te prepara para actuar. El problema es cuando aparece sin amenaza real o no te deja funcionar.', fuente: 'APA' },
+        { titulo: 'Cuándo buscar ayuda', contenido: 'Si la ansiedad dura semanas, te limita o aparecen ataques de pánico, conviene consultar a un profesional.', fuente: 'OMS' },
+      ],
+    },
+    {
+      titulo: 'Entender la depresión',
+      categoria: 'Entender lo que sientes',
+      iconType: 'heart',
+      cards: [
+        { titulo: 'Qué es la depresión', contenido: 'La depresión es más que estar triste: es un ánimo bajo y pérdida de interés que se mantiene casi todo el día durante al menos dos semanas.', fuente: 'OMS' },
+        { titulo: 'Señales frecuentes', contenido: 'Tristeza o vacío, pérdida de interés, cambios en sueño o apetito, cansancio, dificultad para concentrarse y culpa.', fuente: 'NIMH' },
+        { titulo: 'No es debilidad', contenido: 'La depresión no es falta de voluntad ni un defecto de carácter. Es un problema de salud tratable.', fuente: 'OMS' },
+        { titulo: 'Cómo apoyar a alguien', contenido: 'Escucha sin juzgar, acompaña, toma en serio lo que siente y anímalo con calidez a buscar ayuda profesional.', fuente: 'NIMH' },
+        { titulo: 'Señales de urgencia', contenido: 'Si hay pensamientos de muerte o de hacerse daño, es una urgencia: busca ayuda o una línea de crisis de inmediato.', fuente: 'OMS' },
+      ],
+    },
+    {
+      titulo: 'Manejo del estrés',
+      categoria: 'Herramientas',
+      iconType: 'search',
+      cards: [
+        { titulo: 'Estrés agudo vs crónico', contenido: 'El estrés agudo es puntual y puede ayudarte a reaccionar. El crónico se mantiene en el tiempo y desgasta cuerpo y mente.', fuente: 'APA' },
+        { titulo: 'Efectos del estrés sostenido', contenido: 'Dolores de cabeza, tensión muscular, problemas de sueño, irritabilidad y dificultad para concentrarte.', fuente: 'Mayo Clinic' },
+        { titulo: 'Técnica rápida', contenido: 'Haz una pausa, respira lento alargando la exhalación y suelta la tensión de hombros y mandíbula durante un minuto.', fuente: 'Mayo Clinic' },
+        { titulo: 'Divide la tarea', contenido: 'Frente a algo abrumador, elige un solo paso pequeño y empieza por ahí. Avanzar reduce la sobrecarga.', fuente: 'APA' },
+        { titulo: 'Pon límites', contenido: 'Decir que no y proteger tu tiempo de descanso no es egoísmo: es parte de cuidar tu salud.', fuente: 'APA' },
       ],
     },
     {
       titulo: 'Técnicas de grounding',
-      categoria: 'INFORMATIVAS',
+      categoria: 'Herramientas',
       iconType: 'heart',
       cards: [
-        {
-          titulo: 'Qué es el grounding',
-          contenido:
-            'El grounding o anclaje es una técnica que te ayuda a volver al presente cuando experimentas ansiedad, pánico o pensamientos abrumadores.',
-          fuente: 'Healthline',
-        },
-        {
-          titulo: 'Técnica 5-4-3-2-1',
-          contenido:
-            'Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas para reconectar con el entorno.',
-          fuente: 'Healthline',
-        },
-        {
-          titulo: 'Respiración de anclaje',
-          contenido:
-            'Inhala 4 segundos, sostén 4 y exhala 6. Repite centrando la atención en el aire que entra y sale.',
-          fuente: 'Mayo Clinic',
-        },
-        {
-          titulo: 'Anclaje con objetos',
-          contenido:
-            'Sostén un objeto (una piedra, una llave) y describe su textura, peso y temperatura para volver al momento presente.',
-          fuente: 'MedlinePlus',
-        },
+        { titulo: 'Qué es el grounding', contenido: 'El grounding o anclaje te ayuda a volver al presente cuando aparecen ansiedad, pánico o pensamientos abrumadores.', fuente: 'Healthline' },
+        { titulo: 'Técnica 5-4-3-2-1', contenido: 'Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas para reconectar con el entorno.', fuente: 'Healthline' },
+        { titulo: 'Respiración de anclaje', contenido: 'Inhala 4 segundos, sostén 4 y exhala 6. Repite centrando la atención en el aire que entra y sale.', fuente: 'Mayo Clinic' },
+        { titulo: 'Anclaje con objetos', contenido: 'Sostén un objeto y describe su textura, peso y temperatura para volver al momento presente.', fuente: 'MedlinePlus' },
+        { titulo: 'Anclaje con el cuerpo', contenido: 'Apoya los pies en el suelo, siente el contacto con la silla y presiona las palmas: tu cuerpo está aquí y ahora.', fuente: 'Healthline' },
       ],
     },
     {
-      titulo: 'Beneficios de la respiración',
-      categoria: 'INFORMATIVAS',
+      titulo: 'Respiración consciente',
+      categoria: 'Herramientas',
       iconType: 'search',
       cards: [
-        {
-          titulo: 'Efecto en el cuerpo',
-          contenido:
-            'Respirar lenta y profundamente activa el sistema nervioso parasimpático, reduciendo el ritmo cardíaco y los niveles de cortisol.',
-          fuente: 'Mayo Clinic',
-        },
-        {
-          titulo: 'Respiración diafragmática',
-          contenido:
-            'Respirar con el diafragma (no el pecho) mejora la oxigenación y promueve una sensación de calma profunda.',
-          fuente: 'Healthline',
-        },
-        {
-          titulo: 'Respiración de caja',
-          contenido:
-            'Inhala 4, sostén 4, exhala 4 y sostén 4. Este patrón equilibrado ayuda a reducir el estrés en minutos.',
-          fuente: 'MedlinePlus',
-        },
-        {
-          titulo: 'Cuándo practicarla',
-          contenido:
-            'Úsala antes de dormir, en momentos de estrés o como pausa durante el día para recuperar el foco.',
-          fuente: 'OMS',
-        },
+        { titulo: 'Efecto en el cuerpo', contenido: 'Respirar lenta y profundamente activa el sistema nervioso parasimpático, bajando el ritmo cardíaco y el cortisol.', fuente: 'Mayo Clinic' },
+        { titulo: 'Respiración diafragmática', contenido: 'Respirar con el diafragma (no el pecho) mejora la oxigenación y promueve una sensación de calma profunda.', fuente: 'Healthline' },
+        { titulo: 'Respiración de caja', contenido: 'Inhala 4, sostén 4, exhala 4 y sostén 4. Este patrón equilibrado reduce el estrés en minutos.', fuente: 'MedlinePlus' },
+        { titulo: 'Exhala más lento', contenido: 'Inhala 4 segundos y exhala 6. Alargar la exhalación es la forma más rápida de bajar la activación.', fuente: 'Healthline' },
+        { titulo: 'Cuándo practicarla', contenido: 'Úsala antes de dormir, en momentos de estrés o como pausa durante el día para recuperar el foco.', fuente: 'OMS' },
       ],
     },
     {
       titulo: 'Higiene del sueño',
-      categoria: 'INFORMATIVAS',
+      categoria: 'Herramientas',
       iconType: 'heart',
       cards: [
-        {
-          titulo: 'Rutina constante',
-          contenido:
-            'Acostarte y levantarte a la misma hora todos los días regula tu reloj biológico y mejora la calidad del descanso.',
-          fuente: 'OMS',
-        },
-        {
-          titulo: 'Evita pantallas',
-          contenido:
-            'La luz azul de los dispositivos suprime la melatonina. Evita pantallas al menos una hora antes de dormir.',
-          fuente: 'Healthline',
-        },
-        {
-          titulo: 'Ambiente adecuado',
-          contenido:
-            'Una habitación oscura, fresca y silenciosa facilita conciliar y mantener el sueño durante la noche.',
-          fuente: 'Mayo Clinic',
-        },
-        {
-          titulo: 'Cuida la cafeína',
-          contenido:
-            'Evita café, té o bebidas energéticas en la tarde-noche: la cafeína puede afectar el sueño hasta 6 horas después.',
-          fuente: 'MedlinePlus',
-        },
-      ],
-    },
-    {
-      titulo: 'Disfruta tu alegría',
-      categoria: 'Alegría',
-      iconType: 'heart',
-      cards: [
-        {
-          titulo: 'Guarda el momento',
-          contenido:
-            'Escribe qué te hizo sentir bien hoy. Volver a leerlo en un día difícil puede ayudarte.',
-          fuente: null,
-        },
-        {
-          titulo: 'Compártelo',
-          contenido:
-            'Contarle a alguien algo bueno que te pasó hace que esa sensación dure más.',
-          fuente: null,
-        },
-      ],
-    },
-    {
-      titulo: 'Aprovecha la calma',
-      categoria: 'Calma',
-      iconType: 'heart',
-      cards: [
-        {
-          titulo: 'Aprovecha la pausa',
-          contenido:
-            'Es un buen momento para practicar una respiración lenta y fortalecer el hábito.',
-          fuente: null,
-        },
-        {
-          titulo: 'Nota lo que te ayudó',
-          contenido:
-            'Identifica qué te trajo calma hoy para repetirlo cuando lo necesites.',
-          fuente: null,
-        },
-      ],
-    },
-    {
-      titulo: 'Cuando sientes ansiedad',
-      categoria: 'Ansiedad',
-      iconType: 'search',
-      cards: [
-        {
-          titulo: 'Técnica 5-4-3-2-1',
-          contenido:
-            'Nombra 5 cosas que ves, 4 que puedes tocar, 3 que oyes, 2 que hueles y 1 que saboreas.',
-          fuente: null,
-        },
-        {
-          titulo: 'Exhala más lento',
-          contenido:
-            'Inhala durante 4 segundos y exhala durante 6. Alargar la exhalación ayuda a bajar la activación.',
-          fuente: null,
-        },
-      ],
-    },
-    {
-      titulo: 'Cuando te sientes triste',
-      categoria: 'Tristeza',
-      iconType: 'heart',
-      cards: [
-        {
-          titulo: 'Date permiso',
-          contenido:
-            'Sentirte triste es válido. No tienes que resolverlo de inmediato.',
-          fuente: null,
-        },
-        {
-          titulo: 'Busca compañía',
-          contenido:
-            'Hablar con alguien de confianza puede aliviar. Si la tristeza dura semanas, considera buscar apoyo profesional.',
-          fuente: null,
-        },
-      ],
-    },
-    {
-      titulo: 'Cuando sientes estrés',
-      categoria: 'Estrés',
-      iconType: 'search',
-      cards: [
-        {
-          titulo: 'Divide la tarea',
-          contenido:
-            'Elige un solo paso pequeño y empieza por ahí.',
-          fuente: null,
-        },
-        {
-          titulo: 'Pausa activa',
-          contenido:
-            'Cinco minutos de caminar o estirarte pueden bajar la tensión.',
-          fuente: null,
-        },
+        { titulo: 'Rutina constante', contenido: 'Acostarte y levantarte a la misma hora regula tu reloj biológico y mejora la calidad del descanso.', fuente: 'OMS' },
+        { titulo: 'Evita pantallas', contenido: 'La luz azul de los dispositivos suprime la melatonina. Evita pantallas al menos una hora antes de dormir.', fuente: 'Healthline' },
+        { titulo: 'Ambiente adecuado', contenido: 'Una habitación oscura, fresca y silenciosa facilita conciliar y mantener el sueño durante la noche.', fuente: 'Mayo Clinic' },
+        { titulo: 'Cuida la cafeína', contenido: 'Evita café, té o energéticas en la tarde-noche: la cafeína puede afectar el sueño hasta 6 horas después.', fuente: 'MedlinePlus' },
+        { titulo: 'Si no puedes dormir', contenido: 'Si llevas rato sin dormir, levántate, haz algo tranquilo con poca luz y vuelve a la cama cuando tengas sueño.', fuente: 'NHS' },
       ],
     },
   ];
 
+  await prisma.flashcardReaccion.deleteMany();
+  await prisma.flashcardVista.deleteMany();
+  await prisma.flashcard.deleteMany();
+  await prisma.flashcardTema.deleteMany();
+
   for (const t of temas) {
-    const existe = await prisma.flashcardTema.findFirst({
-      where: { titulo: t.titulo },
-    });
-    if (!existe) {
-      await prisma.flashcardTema.create({
-        data: {
-          titulo: t.titulo,
-          categoria: t.categoria,
-          iconType: t.iconType,
-          cards: {
-            create: t.cards.map((c) => ({
-              titulo: c.titulo,
-              contenido: c.contenido,
-              fuente: c.fuente,
-            })),
-          },
+    await prisma.flashcardTema.create({
+      data: {
+        titulo: t.titulo,
+        categoria: t.categoria,
+        iconType: t.iconType,
+        cards: {
+          create: t.cards.map((c) => ({
+            titulo: c.titulo,
+            contenido: c.contenido,
+            fuente: c.fuente,
+          })),
         },
-      });
-    }
+      },
+    });
   }
 
   // --- Juegos ---
