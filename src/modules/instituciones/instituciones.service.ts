@@ -13,6 +13,17 @@ interface FilaResumen {
   total_eventos: bigint;
 }
 
+interface FilaAnimoCarrera {
+  departamento_id: bigint;
+  nombre_departamento: string;
+  nombre_institucion: string;
+  semana: Date;
+  total_chequeos: bigint;
+  chequeos_ansioso: bigint;
+  chequeos_estresado: bigint;
+  estudiantes: bigint;
+}
+
 @Injectable()
 export class InstitucionesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -63,10 +74,44 @@ export class InstitucionesService {
     }));
   }
 
-  /** Refresca la vista materializada de analítica. */
+  /**
+   * BQ Tipo 4: carreras con más ansiedad y estrés por semana del semestre.
+   * Lee resumen_animo_carrera (solo consentidos, grupos de 5+).
+   */
+  async resumenAnimoCarrera() {
+    const filas = await this.prisma.$queryRaw<FilaAnimoCarrera[]>`
+      SELECT departamento_id, nombre_departamento, nombre_institucion, semana,
+             total_chequeos, chequeos_ansioso, chequeos_estresado, estudiantes
+      FROM resumen_animo_carrera
+      ORDER BY semana DESC, nombre_departamento ASC
+    `;
+
+    return filas.map((f) => {
+      const total = Number(f.total_chequeos);
+      const ansiedadEstres =
+        Number(f.chequeos_ansioso) + Number(f.chequeos_estresado);
+      return {
+        departamentoId: f.departamento_id.toString(),
+        carrera: f.nombre_departamento,
+        institucion: f.nombre_institucion,
+        semana: f.semana,
+        totalChequeos: total,
+        chequeosAnsioso: Number(f.chequeos_ansioso),
+        chequeosEstresado: Number(f.chequeos_estresado),
+        porcentajeAnsiedadEstres:
+          total === 0 ? 0 : Math.round((ansiedadEstres / total) * 1000) / 10,
+        estudiantes: Number(f.estudiantes),
+      };
+    });
+  }
+
+  /** Refresca las vistas materializadas de analítica. */
   async refrescarResumen() {
     await this.prisma.$executeRawUnsafe(
       'REFRESH MATERIALIZED VIEW resumen_actividad_departamento',
+    );
+    await this.prisma.$executeRawUnsafe(
+      'REFRESH MATERIALIZED VIEW resumen_animo_carrera',
     );
     return { refrescado: true };
   }

@@ -494,6 +494,46 @@ async function main() {
     }
   }
 
+  // --- Instituciones y carreras (para el Perfil y la analítica por carrera) ---
+  const catalogo = [
+    {
+      nombre: 'Universidad de los Andes',
+      tipo: 'universidad' as const,
+      carreras: [
+        'Administración',
+        'Arquitectura',
+        'Biología',
+        'Derecho',
+        'Diseño',
+        'Economía',
+        'Ingeniería Industrial',
+        'Ingeniería de Sistemas y Computación',
+        'Medicina',
+        'Psicología',
+      ],
+    },
+  ];
+  for (const inst of catalogo) {
+    let institucion = await prisma.institucion.findFirst({
+      where: { nombre: inst.nombre },
+    });
+    if (!institucion) {
+      institucion = await prisma.institucion.create({
+        data: { nombre: inst.nombre, tipo: inst.tipo },
+      });
+    }
+    for (const nombre of inst.carreras) {
+      const existe = await prisma.departamento.findFirst({
+        where: { institucionId: institucion.id, nombre },
+      });
+      if (!existe) {
+        await prisma.departamento.create({
+          data: { institucionId: institucion.id, nombre },
+        });
+      }
+    }
+  }
+
   // eslint-disable-next-line no-console
   console.log('Seed completado.');
 }

@@ -54,6 +54,16 @@ export class InstitucionesController {
   }
 
   @ApiBearerAuth()
+  @Get('analitica/animo-carrera')
+  @ApiOperation({
+    summary:
+      'BQ Tipo 4: % de check-ins con ansiedad o estrés por carrera y semana (k-anonimidad de 5).',
+  })
+  resumenAnimoCarrera() {
+    return this.institucionesService.resumenAnimoCarrera();
+  }
+
+  @ApiBearerAuth()
   @Post('analitica/refrescar')
   @ApiOperation({ summary: 'Refrescar la vista materializada de analítica.' })
   refrescar() {
