@@ -1,4 +1,11 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { TelemetriaService } from './telemetria.service';
 import { RegistrarEventoDto } from './dto/registrar-evento.dto';
@@ -18,5 +25,15 @@ export class TelemetriaController {
   })
   registrarEvento(@Body() dto: RegistrarEventoDto) {
     return this.telemetriaService.registrarEvento(dto);
+  }
+
+  @Public()
+  @Get('uso-botones')
+  @ApiOperation({
+    summary:
+      'Conteo global de usos de los botones del home (eventos de uso de funcionalidad), agrupado por pantalla.',
+  })
+  contarUsoBotones() {
+    return this.telemetriaService.contarUsoBotones();
   }
 }

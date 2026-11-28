@@ -29,4 +29,25 @@ export class TelemetriaService {
       },
     });
   }
+
+  /**
+   * Cuenta cuántas veces se ha usado cada botón del home (eventos de uso de
+   * funcionalidad), de forma global para todos los usuarios.
+   */
+  async contarUsoBotones() {
+    const grupos = await this.prisma.eventoTelemetriaApp.groupBy({
+      by: ['nombrePantalla'],
+      where: {
+        tipoEvento: 'uso_funcionalidad',
+        nombrePantalla: { not: null },
+      },
+      _count: { _all: true },
+      orderBy: { _count: { nombrePantalla: 'desc' } },
+    });
+
+    return grupos.map((grupo) => ({
+      nombrePantalla: grupo.nombrePantalla,
+      total: grupo._count._all,
+    }));
+  }
 }
