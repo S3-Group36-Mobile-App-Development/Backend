@@ -51,15 +51,4 @@ export class TelemetriaService {
     }));
   }
 
-  /**
-   * Borra todos los eventos de uso de funcionalidad para reiniciar el conteo
-   * de los botones del home a cero.
-   */
-  async reiniciarUsoBotones() {
-    const resultado = await this.prisma.eventoTelemetriaApp.deleteMany({
-      where: { tipoEvento: 'uso_funcionalidad' },
-    });
-
-    return { borrados: resultado.count };
-  }
 }
