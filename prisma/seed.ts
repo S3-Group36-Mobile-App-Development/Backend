@@ -211,6 +211,101 @@ async function main() {
         },
       ],
     },
+    {
+      titulo: 'Disfruta tu alegría',
+      categoria: 'Alegría',
+      iconType: 'heart',
+      cards: [
+        {
+          titulo: 'Guarda el momento',
+          contenido:
+            'Escribe qué te hizo sentir bien hoy. Volver a leerlo en un día difícil puede ayudarte.',
+          fuente: null,
+        },
+        {
+          titulo: 'Compártelo',
+          contenido:
+            'Contarle a alguien algo bueno que te pasó hace que esa sensación dure más.',
+          fuente: null,
+        },
+      ],
+    },
+    {
+      titulo: 'Aprovecha la calma',
+      categoria: 'Calma',
+      iconType: 'heart',
+      cards: [
+        {
+          titulo: 'Aprovecha la pausa',
+          contenido:
+            'Es un buen momento para practicar una respiración lenta y fortalecer el hábito.',
+          fuente: null,
+        },
+        {
+          titulo: 'Nota lo que te ayudó',
+          contenido:
+            'Identifica qué te trajo calma hoy para repetirlo cuando lo necesites.',
+          fuente: null,
+        },
+      ],
+    },
+    {
+      titulo: 'Cuando sientes ansiedad',
+      categoria: 'Ansiedad',
+      iconType: 'search',
+      cards: [
+        {
+          titulo: 'Técnica 5-4-3-2-1',
+          contenido:
+            'Nombra 5 cosas que ves, 4 que puedes tocar, 3 que oyes, 2 que hueles y 1 que saboreas.',
+          fuente: null,
+        },
+        {
+          titulo: 'Exhala más lento',
+          contenido:
+            'Inhala durante 4 segundos y exhala durante 6. Alargar la exhalación ayuda a bajar la activación.',
+          fuente: null,
+        },
+      ],
+    },
+    {
+      titulo: 'Cuando te sientes triste',
+      categoria: 'Tristeza',
+      iconType: 'heart',
+      cards: [
+        {
+          titulo: 'Date permiso',
+          contenido:
+            'Sentirte triste es válido. No tienes que resolverlo de inmediato.',
+          fuente: null,
+        },
+        {
+          titulo: 'Busca compañía',
+          contenido:
+            'Hablar con alguien de confianza puede aliviar. Si la tristeza dura semanas, considera buscar apoyo profesional.',
+          fuente: null,
+        },
+      ],
+    },
+    {
+      titulo: 'Cuando sientes estrés',
+      categoria: 'Estrés',
+      iconType: 'search',
+      cards: [
+        {
+          titulo: 'Divide la tarea',
+          contenido:
+            'Elige un solo paso pequeño y empieza por ahí.',
+          fuente: null,
+        },
+        {
+          titulo: 'Pausa activa',
+          contenido:
+            'Cinco minutos de caminar o estirarte pueden bajar la tensión.',
+          fuente: null,
+        },
+      ],
+    },
   ];
 
   for (const t of temas) {
