@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -35,5 +36,15 @@ export class TelemetriaController {
   })
   contarUsoBotones() {
     return this.telemetriaService.contarUsoBotones();
+  }
+
+  @Public()
+  @Delete('uso-botones')
+  @ApiOperation({
+    summary:
+      'Reinicia a cero el conteo de usos de botones (borra los eventos de uso de funcionalidad).',
+  })
+  reiniciarUsoBotones() {
+    return this.telemetriaService.reiniciarUsoBotones();
   }
 }
