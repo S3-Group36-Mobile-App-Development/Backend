@@ -27,6 +27,13 @@ export class CheckinController {
     return this.checkinService.crearChequeo(usuarioId, dto);
   }
 
+  @Public()
+  @Get('chequeos/analitica')
+  @ApiOperation({ summary: 'Constancia del check-in diario para el tablero de analítica.' })
+  analitica() {
+    return this.checkinService.analitica();
+  }
+
   @ApiBearerAuth()
   @Get('chequeos')
   @ApiOperation({ summary: 'Historial de check-ins del usuario.' })

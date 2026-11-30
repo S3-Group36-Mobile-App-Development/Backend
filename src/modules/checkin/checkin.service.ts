@@ -118,4 +118,58 @@ export class CheckinService {
       Date.UTC(fecha.getUTCFullYear(), fecha.getUTCMonth(), fecha.getUTCDate()),
     );
   }
+
+  async analitica() {
+    const DIAS = 14;
+    const hoy = new Date();
+    const desde = new Date(
+      Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() - (DIAS - 1)),
+    );
+
+    const chequeos = await this.prisma.chequeoAnimo.findMany({
+      where: { registradoEn: { gte: desde } },
+      select: { usuarioId: true, registradoEn: true },
+    });
+
+    const diasPorUsuario = new Map<string, Set<string>>();
+    const usuariosPorDia = new Map<string, Set<string>>();
+    for (const c of chequeos) {
+      const dia = c.registradoEn.toISOString().slice(0, 10);
+      const u = c.usuarioId.toString();
+      if (!diasPorUsuario.has(u)) diasPorUsuario.set(u, new Set());
+      diasPorUsuario.get(u)!.add(dia);
+      if (!usuariosPorDia.has(dia)) usuariosPorDia.set(dia, new Set());
+      usuariosPorDia.get(dia)!.add(u);
+    }
+
+    const dias: { fecha: string; usuarios: number }[] = [];
+    for (let i = 0; i < DIAS; i++) {
+      const fecha = new Date(desde.getTime() + i * 86400000)
+        .toISOString()
+        .slice(0, 10);
+      dias.push({ fecha, usuarios: usuariosPorDia.get(fecha)?.size ?? 0 });
+    }
+
+    const usuariosActivos = diasPorUsuario.size;
+    let sumaPorcentajes = 0;
+    for (const set of diasPorUsuario.values()) {
+      sumaPorcentajes += (set.size / DIAS) * 100;
+    }
+    const porcentajeDiasConCheckin =
+      usuariosActivos === 0 ? 0 : sumaPorcentajes / usuariosActivos;
+
+    const rachas = await this.prisma.racha.aggregate({
+      _avg: { rachaActualDias: true, rachaMasLargaDias: true },
+    });
+
+    return {
+      periodoDias: DIAS,
+      usuariosActivos,
+      porcentajeDiasConCheckin: Math.round(porcentajeDiasConCheckin * 10) / 10,
+      promedioRachaActual: Math.round((rachas._avg.rachaActualDias ?? 0) * 10) / 10,
+      promedioRachaMasLarga:
+        Math.round((rachas._avg.rachaMasLargaDias ?? 0) * 10) / 10,
+      dias,
+    };
+  }
 }
