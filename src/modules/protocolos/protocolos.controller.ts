@@ -13,6 +13,7 @@ import { ProtocolosService } from './protocolos.service';
 import { CrearProtocoloDto } from './dto/crear-protocolo.dto';
 import { ActualizarProtocoloDto } from './dto/actualizar-protocolo.dto';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { Public } from '../../common/decorators/public.decorator';
 
 @ApiTags('Protocolos')
 @ApiBearerAuth()
@@ -24,6 +25,13 @@ export class ProtocolosController {
   @ApiOperation({ summary: 'Listar protocolos predefinidos y propios.' })
   listar(@CurrentUser('usuarioId') usuarioId: bigint) {
     return this.protocolosService.listarProtocolos(usuarioId);
+  }
+
+  @Public()
+  @Get('analitica')
+  @ApiOperation({ summary: 'Vistas por protocolo para el tablero de analítica.' })
+  analitica() {
+    return this.protocolosService.analitica();
   }
 
   @Get(':id')

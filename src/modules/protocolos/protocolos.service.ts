@@ -132,4 +132,33 @@ export class ProtocolosService {
       data: { usuarioId, protocoloId },
     });
   }
+
+  async analitica() {
+    const conteos = await this.prisma.protocoloVista.groupBy({
+      by: ['protocoloId'],
+      _count: { _all: true },
+    });
+    const protocolos = await this.prisma.protocolo.findMany({
+      where: { id: { in: conteos.map((c) => c.protocoloId) } },
+      select: { id: true, titulo: true, esPredefinido: true },
+    });
+    const porId = new Map(protocolos.map((p) => [p.id.toString(), p]));
+
+    const predefinidos: { titulo: string; vistas: number }[] = [];
+    let vistasPersonalizados = 0;
+    for (const c of conteos) {
+      const p = porId.get(c.protocoloId.toString());
+      if (!p) continue;
+      if (p.esPredefinido) {
+        predefinidos.push({ titulo: p.titulo, vistas: c._count._all });
+      } else {
+        vistasPersonalizados += c._count._all;
+      }
+    }
+    predefinidos.sort((a, b) => b.vistas - a.vistas);
+
+    const totalVistas =
+      predefinidos.reduce((s, p) => s + p.vistas, 0) + vistasPersonalizados;
+    return { totalVistas, vistasPersonalizados, predefinidos };
+  }
 }
