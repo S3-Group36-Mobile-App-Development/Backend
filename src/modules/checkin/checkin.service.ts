@@ -121,20 +121,23 @@ export class CheckinService {
 
   async analitica() {
     const DIAS = 14;
-    const hoy = new Date();
-    const desde = new Date(
-      Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() - (DIAS - 1)),
-    );
+    const DIA_MS = 86400000;
+    const OFFSET_COLOMBIA_MS = 5 * 60 * 60 * 1000;
+    const diaColombia = (fecha: Date) =>
+      new Date(fecha.getTime() - OFFSET_COLOMBIA_MS).toISOString().slice(0, 10);
+
+    const hoy = Date.parse(`${diaColombia(new Date())}T00:00:00Z`);
+    const desde = hoy - (DIAS - 1) * DIA_MS;
 
     const chequeos = await this.prisma.chequeoAnimo.findMany({
-      where: { registradoEn: { gte: desde } },
+      where: { registradoEn: { gte: new Date(desde + OFFSET_COLOMBIA_MS) } },
       select: { usuarioId: true, registradoEn: true },
     });
 
     const diasPorUsuario = new Map<string, Set<string>>();
     const usuariosPorDia = new Map<string, Set<string>>();
     for (const c of chequeos) {
-      const dia = c.registradoEn.toISOString().slice(0, 10);
+      const dia = diaColombia(c.registradoEn);
       const u = c.usuarioId.toString();
       if (!diasPorUsuario.has(u)) diasPorUsuario.set(u, new Set());
       diasPorUsuario.get(u)!.add(dia);
@@ -142,33 +145,27 @@ export class CheckinService {
       usuariosPorDia.get(dia)!.add(u);
     }
 
+    const grupos = { todosLosDias: 0, mayoria: 0, pocos: 0 };
+    for (const dias of diasPorUsuario.values()) {
+      const primero = [...dias].sort()[0];
+      const diasDesdePrimero =
+        (hoy - Date.parse(`${primero}T00:00:00Z`)) / DIA_MS + 1;
+      const porcentaje = (dias.size / diasDesdePrimero) * 100;
+      if (porcentaje >= 100) grupos.todosLosDias++;
+      else if (porcentaje >= 50) grupos.mayoria++;
+      else grupos.pocos++;
+    }
+
     const dias: { fecha: string; usuarios: number }[] = [];
     for (let i = 0; i < DIAS; i++) {
-      const fecha = new Date(desde.getTime() + i * 86400000)
-        .toISOString()
-        .slice(0, 10);
+      const fecha = new Date(desde + i * DIA_MS).toISOString().slice(0, 10);
       dias.push({ fecha, usuarios: usuariosPorDia.get(fecha)?.size ?? 0 });
     }
 
-    const usuariosActivos = diasPorUsuario.size;
-    let sumaPorcentajes = 0;
-    for (const set of diasPorUsuario.values()) {
-      sumaPorcentajes += (set.size / DIAS) * 100;
-    }
-    const porcentajeDiasConCheckin =
-      usuariosActivos === 0 ? 0 : sumaPorcentajes / usuariosActivos;
-
-    const rachas = await this.prisma.racha.aggregate({
-      _avg: { rachaActualDias: true, rachaMasLargaDias: true },
-    });
-
     return {
       periodoDias: DIAS,
-      usuariosActivos,
-      porcentajeDiasConCheckin: Math.round(porcentajeDiasConCheckin * 10) / 10,
-      promedioRachaActual: Math.round((rachas._avg.rachaActualDias ?? 0) * 10) / 10,
-      promedioRachaMasLarga:
-        Math.round((rachas._avg.rachaMasLargaDias ?? 0) * 10) / 10,
+      usuariosActivos: diasPorUsuario.size,
+      grupos,
       dias,
     };
   }
